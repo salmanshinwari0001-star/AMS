@@ -17,7 +17,7 @@ def get_connection() -> sqlite3.Connection:
 
 
 def initialize_database() -> None:
-    """Create the initial normalized tables if they do not exist."""
+    """Create the initial tables and safe indexes if they do not exist."""
     schema = """
     CREATE TABLE IF NOT EXISTS users (
         user_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -108,12 +108,13 @@ def initialize_database() -> None:
         FOREIGN KEY (received_by) REFERENCES users(user_id)
     );
 
-    CREATE INDEX IF NOT EXISTS idx_students_name
-        ON students(first_name, last_name);
-    CREATE INDEX IF NOT EXISTS idx_attendance_date
-        ON attendance(attendance_date);
-    CREATE INDEX IF NOT EXISTS idx_payments_date
-        ON fee_payments(payment_date);
+    CREATE INDEX IF NOT EXISTS idx_students_name ON students(first_name, last_name);
+    CREATE INDEX IF NOT EXISTS idx_guardians_name ON guardians(full_name);
+    CREATE INDEX IF NOT EXISTS idx_guardians_phone ON guardians(phone);
+    CREATE INDEX IF NOT EXISTS idx_teachers_name ON teachers(full_name);
+    CREATE INDEX IF NOT EXISTS idx_teachers_phone ON teachers(phone);
+    CREATE INDEX IF NOT EXISTS idx_attendance_date ON attendance(attendance_date);
+    CREATE INDEX IF NOT EXISTS idx_payments_date ON fee_payments(payment_date);
     """
     with get_connection() as connection:
         connection.executescript(schema)
