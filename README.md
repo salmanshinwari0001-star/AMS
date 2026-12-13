@@ -23,3 +23,16 @@ No Django or web server is used.
 
 ## Important privacy note
 Do not commit real student, parent/guardian, teacher, password, or financial records. The repository is public.
+
+## People management (implemented)
+The desktop dashboard now opens dedicated management windows for:
+- Students: admission number, names, father name, gender, date of birth, guardian link, address, and photo.
+- Parents/guardians: name, phone, relationship, and notes.
+- Teachers: name, phone, email, hire date, and photo.
+
+Each module supports create, view, edit, delete, and text search. Photo files are copied to the local `data/photos/` folder; only the relative photo path is stored in SQLite. The local database and personal photos are excluded from Git commits.
+
+## Run tests
+```bash
+python -m unittest discover -s tests
+```
