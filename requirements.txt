@@ -1,0 +1,2 @@
+# The first version uses Python standard-library modules only.
+# PyInstaller will be added when preparing the Windows executable.
