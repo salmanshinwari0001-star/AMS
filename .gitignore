@@ -11,3 +11,5 @@ build/
 dist/
 *.spec
 .env
+# Personal images stay on the local computer
+data/photos/
